@@ -15,7 +15,7 @@ const nodes={
  fridge:{title:'探索冰箱',files:['fridge'],duration:'约 1 分 47 秒',image:'fridge',description:'去厨房，再带点东西回来。',next:'lounge',lockedText:'先完成餐桌与茶几的探索'},
  ending:{title:'在沙发上休息',files:['ending'],duration:'23 秒',image:'cover',description:'结束这次来访。',next:'end'}
 };
-const ranges={intro:[17,54],'hall-entry':[54,73],'master-1':[73,153],'master-2':[153,229],toilet:[229,234],'guest-entry':[234,318],'guest-action':[318,436],'guest-exit':[442,448],'hall-exit':[448,458],'dining-1':[458,558],'dining-2':[558,652],tea:[656,739],fridge:[739,846],ending:[846,869.3]};
+const ranges={intro:[0,37],'hall-entry':[54,73],'master-1':[73,153],'master-2':[153,229],toilet:[229,234],'guest-entry':[234,318],'guest-action':[318,436],'guest-exit':[442,448],'hall-exit':[448,458],'dining-1':[458,558],'dining-2':[558,652],tea:[656,739],fridge:[739,846],ending:[846,869.3]};
 const initialState=()=>({done:[],place:'start'});
 function available(state){const {done,place}=state,has=id=>done.includes(id);
  if(place==='start')return ['intro'];
@@ -29,5 +29,5 @@ function available(state){const {done,place}=state,has=id=>done.includes(id);
 }
 function complete(state,id){if(!available(state).includes(id))throw new Error('当前路线不可选择');const n=nodes[id];return {done:n.navigation?[...state.done]:[...state.done,id],place:n.next};}
 function locked(state){if(state.place==='lounge'&&!state.done.includes('fridge')&&!available(state).includes('fridge'))return ['fridge'];if(state.place==='hall'&&!state.done.includes('master'))return ['toilet'];return [];}
-root.Story={nodes,ranges,source:'https://seamoon-game-20260914.oss-cn-chengdu.aliyuncs.com/original-1080p.mp4',initialState,available,complete,locked};if(typeof module!=='undefined')module.exports=root.Story;
+root.Story={nodes,ranges,initialState,available,complete,locked};if(typeof module!=='undefined')module.exports=root.Story;
 })(globalThis);
